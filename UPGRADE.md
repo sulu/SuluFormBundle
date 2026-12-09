@@ -1,6 +1,6 @@
 # Upgrade
 
-## 2.6.0
+## 2.6.4
 
 ### Deprecate Recaptcha form field type
 
