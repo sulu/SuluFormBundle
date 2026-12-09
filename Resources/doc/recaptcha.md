@@ -1,40 +1,69 @@
-# Recaptcha Form Field
+# Recaptcha
 
-The following is showing how you can use the Recaptcha form field.
+The `recaptcha` form field type of this bundle (based on `excelwebzone/recaptcha-bundle`) is **deprecated**, because the
+[EWZRecaptchaBundle](https://github.com/excelwebzone/EWZRecaptchaBundle) is archived and no longer maintained.
+Instead install a Recaptcha bundle of your choice in your project and add its form type
+to the `DynamicFormType` with a Symfony form type extension.
+
+Bundles supporting Symfony 7 and 8:
+
+- [karser/karser-recaptcha3-bundle](https://github.com/karser/KarserRecaptcha3Bundle) (reCAPTCHA v3)
+- [beelab/recaptcha2-bundle](https://github.com/Bee-Lab/BeelabRecaptcha2Bundle) (reCAPTCHA v2)
+- [victor-prdh/recaptcha-bundle](https://github.com/victor-prdh/recaptcha-bundle)
+- [gjuric/recaptcha-bundle](https://github.com/gjuric/EWZRecaptchaBundle) (requires PHP 8.4)
+
+The following example uses [karser/karser-recaptcha3-bundle](https://github.com/karser/KarserRecaptcha3Bundle).
+Other bundles work the same way, only the type and constraint classes differ.
 
 ## Installation
 
-First of all you need to install ewz's RecaptchaBundle, if this bundle is missing it will not work.
+```bash
+composer require karser/karser-recaptcha3-bundle
+```
 
-```json
+Register the bundle in `config/bundles.php` and configure the keys as described in the
+[bundle documentation](https://github.com/karser/KarserRecaptcha3Bundle#installation).
+
+## Form type extension
+
+Create the extension in your project:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Form\Extension;
+
+use Karser\Recaptcha3Bundle\Form\Recaptcha3Type;
+use Karser\Recaptcha3Bundle\Validator\Constraints\Recaptcha3;
+use Sulu\Bundle\FormBundle\Form\Type\DynamicFormType;
+use Symfony\Component\Form\AbstractTypeExtension;
+use Symfony\Component\Form\FormBuilderInterface;
+
+final class DynamicFormTypeExtension extends AbstractTypeExtension
 {
-    "require": {
-        "excelwebzone/recaptcha-bundle": "^1.4.2"
+    public static function getExtendedTypes(): iterable
+    {
+        return [DynamicFormType::class];
+    }
+
+    public function buildForm(
+        FormBuilderInterface $builder,
+        array $options
+    ): void {
+        $builder->add('recaptcha', Recaptcha3Type::class, [
+            'mapped' => false,
+            'label' => false,
+            'action_name' => 'sulu_form',
+            'constraints' => [
+                new Recaptcha3(),
+            ],
+        ]);
     }
 }
 ```
 
-or
+With autoconfiguration the extension is registered automatically. Otherwise tag the service with `form.type_extension`.
 
-```bash
-composer require excelwebzone/recaptcha-bundle:^1.4.2
-```
-
-**Register Bundle in `config/bundles.php`**
-
-```php
-EWZ\Bundle\RecaptchaBundle\EWZRecaptchaBundle::class ['all' => true],
-```
-
-## Config
-
-add the following config to `config/packages/ewz_recaptcha.yaml`
-
-```yml
-ewz_recaptcha:
-    public_key:  <insert_your_public_key>
-    private_key: <insert_your_private_key>
-```
-
-Visit [https://www.google.com/recaptcha/](https://www.google.com/recaptcha/intro/index.html) to get the public and private key.  
-or visit [https://developers.google.com/recaptcha/docs/faq](https://developers.google.com/recaptcha/docs/faq) to get test keys.
+The field is added to every dynamic form. The form field type `recaptcha` of the admin is not needed then.
