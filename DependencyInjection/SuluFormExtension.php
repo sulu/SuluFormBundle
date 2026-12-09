@@ -241,6 +241,7 @@ class SuluFormExtension extends Extension implements PrependExtensionInterface
             $loader->load('services_trash.php');
         }
 
+        // @deprecated the recaptcha type is deprecated, use a form type extension of a recaptcha bundle instead
         if (\class_exists(\EWZ\Bundle\RecaptchaBundle\Form\Type\EWZRecaptchaType::class)) {
             $loader->load('type_recaptcha.php');
         }

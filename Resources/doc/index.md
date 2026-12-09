@@ -81,5 +81,5 @@ Make sure you've set the correct permissions in the Sulu backend for this bundle
 
 - [Mailchimp](mailchimp.md "Mailchimp Form Field")
 - [Sendinblue](sendinblue.md "Sendinblue Form Field")
-- [Recaptcha](recaptcha.md "Recaptcha Form Field")
+- [Recaptcha](recaptcha.md "Recaptcha Form Type Extension")
 - [Dropzone](dropzone.md "Dropzone Form Field")
