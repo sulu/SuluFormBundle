@@ -5,6 +5,13 @@ The `recaptcha` form field type of this bundle (based on `excelwebzone/recaptcha
 Instead install a Recaptcha bundle of your choice in your project and add its form type
 to the `DynamicFormType` with a Symfony form type extension.
 
+Bundles supporting Symfony 7 and 8:
+
+- [karser/karser-recaptcha3-bundle](https://github.com/karser/KarserRecaptcha3Bundle) (reCAPTCHA v3)
+- [beelab/recaptcha2-bundle](https://github.com/Bee-Lab/BeelabRecaptcha2Bundle) (reCAPTCHA v2)
+- [victor-prdh/recaptcha-bundle](https://packagist.org/packages/victor-prdh/recaptcha-bundle)
+- [gjuric/recaptcha-bundle](https://packagist.org/packages/gjuric/recaptcha-bundle) (requires PHP 8.4)
+
 The following example uses [karser/karser-recaptcha3-bundle](https://github.com/karser/KarserRecaptcha3Bundle).
 Other bundles work the same way, only the type and constraint classes differ.
 
