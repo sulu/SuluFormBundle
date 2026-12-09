@@ -49,7 +49,7 @@ class CacheInvalidationListener
         }
 
         if ($object instanceof Form) {
-            $this->cacheManager->invalidateReference('contact', (string) $object->getId());
+            $this->cacheManager->invalidateReference(Form::RESOURCE_KEY, (string) $object->getId());
         } elseif ($object instanceof FormTranslation) {
             $this->invalidateEntity($object->getForm());
         }
