@@ -53,8 +53,6 @@ final class DynamicFormTypeExtension extends AbstractTypeExtension
         array $options
     ): void {
         $builder->add('recaptcha', Recaptcha3Type::class, [
-            'mapped' => false,
-            'label' => false,
             'action_name' => 'sulu_form',
             'constraints' => [
                 new Recaptcha3(),

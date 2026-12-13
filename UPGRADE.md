@@ -4,12 +4,8 @@
 
 ### Deprecate Recaptcha form field type
 
-The `RecaptchaType` (`recaptcha` form field type based on `excelwebzone/recaptcha-bundle`) is deprecated
-because the [EWZRecaptchaBundle](https://github.com/excelwebzone/EWZRecaptchaBundle) is archived and no longer maintained.
-It will be removed in the next major version. Install any recaptcha bundle of your choice,
-e.g. [karser/karser-recaptcha3-bundle](https://github.com/karser/KarserRecaptcha3Bundle),
-and add its type to the `DynamicFormType` with a form type extension.
-See the [Recaptcha documentation](Resources/doc/recaptcha.md) for an example.
+The `recaptcha` form field type (`RecaptchaType`) is deprecated and will be removed in 4.0.
+Add the type of a recaptcha bundle with a [form type extension](Resources/doc/recaptcha.md) instead.
 
 ## 2.5.9
 

@@ -19,8 +19,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 /**
  * The Recaptcha form field type.
  *
- * @deprecated The excelwebzone/recaptcha-bundle is archived and no longer maintained. Install a recaptcha bundle (e.g. karser/karser-recaptcha3-bundle) and add its type
- *             with a form type extension instead, see Resources/doc/recaptcha.md
+ * @deprecated use a form type extension of a recaptcha bundle instead, see Resources/doc/recaptcha.md
  */
 class RecaptchaType implements FormFieldTypeInterface
 {
