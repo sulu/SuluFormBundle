@@ -62,6 +62,10 @@ final class DynamicFormTypeExtension extends AbstractTypeExtension
 }
 ```
 
+It is recommended to add the field with `'mapped' => false`, so its value is not saved with the form data,
+and in most cases with `'label' => false`.
+The `Recaptcha3Type` of karser sets `'mapped' => false` by default, other types may not, so set it for them.
+
 With autoconfiguration the extension is registered automatically. Otherwise tag the service with `form.type_extension`.
 
 The field is added to every dynamic form. The form field type `recaptcha` of the admin is not needed then.
