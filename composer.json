@@ -64,7 +64,6 @@
         "sulu/sulu-form-bundle": "self.version"
     },
     "suggest": {
-        "excelwebzone/recaptcha-bundle": "Allows to add recaptcha to any dynamic form",
         "drewm/mailchimp-api": "Allows to add a newsletter subscription over mailchimp to any dynamic form",
         "sendinblue/api-v3-sdk": "Allows to add a newsletter subscription over sendinblue to any dynamic form"
     },

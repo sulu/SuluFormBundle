@@ -1,5 +1,12 @@
 # Upgrade
 
+## 2.6.4
+
+### Deprecate Recaptcha form field type
+
+The `recaptcha` form field type (`RecaptchaType`) is deprecated and will be removed in 4.0.
+Add the type of a recaptcha bundle with a [form type extension](Resources/doc/recaptcha.md) instead.
+
 ## 2.5.9
 
 ### Deprecate usage of fos rest routing

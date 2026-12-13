@@ -18,6 +18,8 @@ use Symfony\Component\Form\FormBuilderInterface;
 
 /**
  * The Recaptcha form field type.
+ *
+ * @deprecated use a form type extension of a recaptcha bundle instead, see Resources/doc/recaptcha.md
  */
 class RecaptchaType implements FormFieldTypeInterface
 {
@@ -34,6 +36,11 @@ class RecaptchaType implements FormFieldTypeInterface
 
     public function build(FormBuilderInterface $builder, FormField $field, string $locale, array $options): void
     {
+        @\trigger_error(
+            'The "' . __CLASS__ . '" is deprecated, add a recaptcha bundle type with a form type extension instead, see "Resources/doc/recaptcha.md".',
+            \E_USER_DEPRECATED
+        );
+
         // Use in this way the recaptcha bundle could maybe not exists.
         $options['mapped'] = false;
         $options['constraints'] = new \EWZ\Bundle\RecaptchaBundle\Validator\Constraints\IsTrue();
